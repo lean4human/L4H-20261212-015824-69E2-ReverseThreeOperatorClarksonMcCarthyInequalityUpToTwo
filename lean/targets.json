@@ -24,6 +24,30 @@
           "value": "猜想询问三个算子相等时得到的候选系数，能否在所给指数范围内为 Schatten 范数及拟范数的相应幂和提供统一下界。它延伸了欧拉四边形恒等式算子版本中总和与两两和的比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent two is included and gives equality by the Euler operator identity. The exponent zero is excluded. The zero-dimensional matrix case gives zero sums.",
+        "correspondence": {
+          "conclusion": "The sum of powers for the total and individual inputs is at least the specified coefficient times the sum for the pairwise inputs.",
+          "correspondence": "The frozen display and Lean use the same seven terms and coefficient. Lean writes the scaled pairwise sum first and uses less-than-or-equal.",
+          "definitions": "The Introduction defines Schatten classes through singular values of compact operators and supplies the quasi-norm below exponent one. Lean forms the finite singular-value power sum from the Gram spectrum.",
+          "hypotheses": "The exponent is real, strictly positive and at most two. The universally quantified matrices are complex and have a common, arbitrary finite dimension.",
+          "reviewer": "site-review-PvW9c-p9nKfvBggpkPPWaK0hTP6RbDjMVAxQQ6PrN9I",
+          "scope": "The lower-bound branch is expressly posed in the source. The equal-input example attains the proposed ratio, making the bound sharp if it holds.",
+          "source_statement": "Teng Zhang’s Conjecture Two dot Three on page nine states the reverse comparison immediately after the displayed inequality for the upper branch."
+        },
+        "dependencies": "The target imports Mathlib for Hermitian eigenvalues, real powers and finite sums. The source definitions and the operator square-sum identity are in Zhang’s Introduction and Euler identity subsection.",
+        "domains": "Zero extension and simultaneous coordinate compression identify the complex matrix statement with the Schatten operator statement. Compactness and domination of singular-value powers justify the limit.",
+        "evidence": {
+          "audit_sha256": "489dcafadaa981014ef25ebc8291f140a70a76acf6ea4eeccf4622ae88708904",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf769b4f09faa6bc9278c6b98e0839e16e022990a3f4f307e76e278e82ddc8dc"
+        },
+        "nonvacuity": "Exponent one and dimension two are included. The three matrices are arbitrary, allowing total and pairwise sums with different singular-value spectra.",
+        "preparer": "site-publication-8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
+        "reviewer": "site-review-PvW9c-p9nKfvBggpkPPWaK0hTP6RbDjMVAxQQ6PrN9I",
+        "source_sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794",
+        "target_digest": "5a5e049202b9ca2bf72a6adf174475bc6265ba67693161397ba6ad68a09b2a03"
+      },
       "source": {
         "authors": [
           "Teng Zhang"
@@ -34,7 +58,7 @@
         "revision": "8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
         "sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a5e049202b9ca2bf72a6adf174475bc6265ba67693161397ba6ad68a09b2a03"
     }
   }
