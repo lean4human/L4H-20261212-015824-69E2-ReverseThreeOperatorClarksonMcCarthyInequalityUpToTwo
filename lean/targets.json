@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015824-69E2-ReverseThreeOperatorClarksonMcCarthyInequalityUpToTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $p$ with $0<p\\le 2$ and every $A,B,C\\in S_p$ acting on the complex Hilbert space $\\ell^2$, does the following inequality hold?\n\n$$\n\\begin{aligned}\n &\\lVert A+B+C\\rVert_p^p+\\lVert A\\rVert_p^p+\\lVert B\\rVert_p^p+\\lVert C\\rVert_p^p \\\\\n &\\qquad\\ge \\frac{3^{p-1}+1}{2^p}\n \\bigl(\\lVert A+B\\rVert_p^p+\\lVert B+C\\rVert_p^p+\\lVert C+A\\rVert_p^p\\bigr).\n\\end{aligned}\n$$",
+          "title": "Zhang’s reverse three-operator Clarkson–McCarthy conjecture for positive exponents up to two",
+          "value": "The conjecture asks whether the coefficient obtained from three equal operators gives a universal lower bound for the sums of Schatten norm and quasi-norm powers in the stated range. It extends the comparison between the total and pairwise sums in the operator version of Euler’s quadrilateral identity."
+        },
+        "zh": {
+          "statement": "对任意满足 $0<p\\le 2$ 的实数 $p$，以及复希尔伯特空间 $\\ell^2$ 上任意三个属于 $S_p$ 的算子 $A,B,C$，下列不等式是否总成立？\n\n$$\n\\begin{aligned}\n &\\lVert A+B+C\\rVert_p^p+\\lVert A\\rVert_p^p+\\lVert B\\rVert_p^p+\\lVert C\\rVert_p^p \\\\\n &\\qquad\\ge \\frac{3^{p-1}+1}{2^p}\n \\bigl(\\lVert A+B\\rVert_p^p+\\lVert B+C\\rVert_p^p+\\lVert C+A\\rVert_p^p\\bigr).\n\\end{aligned}\n$$",
+          "title": "正指数不超过二时三个算子的反向克拉克森–麦卡锡猜想",
+          "value": "猜想询问三个算子相等时得到的候选系数，能否在所给指数范围内为 Schatten 范数及拟范数的相应幂和提供统一下界。它延伸了欧拉四边形恒等式算子版本中总和与两两和的比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Zhang"
+        ],
+        "locator": "Section Two, subsection One, Euler’s identity, page nine, the sentence immediately after the displayed inequality in Conjecture Two dot Three.",
+        "path": "README.md",
+        "prior_credit": "Teng Zhang posed the reverse inequality and identified the equality case of three equal operators. Trureturing’s dossier gives a written counterexample to the reverse inequality by analysing a fixed triple near exponent two.",
+        "revision": "8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
+        "sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794"
+      },
+      "state": "preparing",
+      "target_digest": "5a5e049202b9ca2bf72a6adf174475bc6265ba67693161397ba6ad68a09b2a03"
+    }
+  }
 }
