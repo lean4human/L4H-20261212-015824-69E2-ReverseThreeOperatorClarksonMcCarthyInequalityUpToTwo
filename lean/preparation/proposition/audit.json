@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero exponent is excluded, exponents below one are included, and the exponent two is included with equality by the operator square-sum identity.",
+      "clause": "exponent-domain",
+      "conclusion": "Throughout the stated exponent range the total and individual Schatten power sums must be at least the three pairwise power sums times the source coefficient.",
+      "definitions": "The positive real exponent indexes the Schatten class and the power of its norm or quasi-norm. Lean applies it to each singular value.",
+      "dependencies": "The range is stated immediately after the display in Zhang’s Conjecture Two dot Three. The Introduction covers the norm and quasi-norm regimes.",
+      "hypotheses": "Strict positivity and the inclusive upper bound of two are separate implications in Lean. All triples in the indicated Schatten class are allowed.",
+      "nonvacuity": "The exponent one and all complex two-by-two matrix triples are admitted. The formulation also permits zero singular values.",
+      "quantifiers": "The source universally quantifies a real exponent and a triple of Schatten operators at that exponent. Lean binds the exponent before the dimension and matrix triple.",
+      "scope_and_credit": "Teng Zhang explicitly poses this lower-bound branch. The upper-bound branch for exponents at least two is separately quantified in the preceding display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each extra zero contributes zero at a positive exponent. The same power-sum definition applies below one, where the expression defines a quasi-norm.",
+      "clause": "schatten-power",
+      "conclusion": "At positive exponents, the norm or quasi-norm raised to its defining exponent equals the singular-value power sum used in Lean.",
+      "definitions": "The singular values are the eigenvalues of the positive square root of the adjoint product. Lean sums real powers of the square roots of Hermitian Gram eigenvalues, including multiplicities.",
+      "dependencies": "The Introduction defines singular values and gives their power-sum formula. Lean uses Mathlib Hermitian eigenvalues, real powers, square root and finite summation.",
+      "hypotheses": "The operator is compact with summable singular values to the given power. Every finite square matrix gives a Schatten operator by extension by zero.",
+      "nonvacuity": "A rank-one orthogonal projection has a single nonzero singular value equal to one, giving a genuine positive value for this power sum.",
+      "quantifiers": "The definition applies to all seven operator arguments in the comparison. Lean defines the power sum for every matrix of the quantified size.",
+      "scope_and_credit": "The frozen local definition implements the Schatten power appearing in Zhang’s statement, with the same multiplicities for every matrix argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive. At exponent two the coefficient is one and the two sums agree by taking the trace of the operator square-sum identity.",
+      "clause": "reverse-inequality",
+      "conclusion": "The four-term sum is at least the scaled pairwise sum in the display. Lean writes the scaled pairwise sum first and expresses that same ordering with less-than-or-equal.",
+      "definitions": "The numerator is one plus three to the exponent minus one, and the denominator is two to the exponent. The seven arguments are the total, the single inputs and the pairwise sums.",
+      "dependencies": "The terms and coefficient are in the displayed inequality in Conjecture Two dot Three. Its next sentence reverses the comparison in the stated lower-exponent range.",
+      "hypotheses": "The only restrictions on the inputs are membership in the Schatten class at the admitted exponent. Lean uses arbitrary complex matrices of a common size.",
+      "nonvacuity": "Three equal nonzero inputs give the proposed ratio by homogeneity. The universal bound also quantifies triples with different inputs.",
+      "quantifiers": "The comparison is required for every triple at every exponent in the reverse range. Both sides in Lean depend on the same universally bound triple.",
+      "scope_and_credit": "Zhang gives the equal-input ratio. The fixed Trureturing dossier gives a written refutation of this universal lower bound just below exponent two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero gives empty sums. Appended zeros contribute zero at positive exponents. The same domination argument covers exponents below one.",
+      "clause": "finite-matrix-correspondence",
+      "conclusion": "Zero extension yields the finite statement from the operator statement. Conversely the compact compressions converge in operator norm. Their singular values converge pointwise and are bounded by the originals by the approximation-number characterization. Dominated convergence passes every power sum and the inequality to the limit.",
+      "definitions": "Embed all matrices in a common initial coordinate subspace by extension by zero. Use the same coordinate projection for all compressions, which preserves the additions in the seven arguments.",
+      "dependencies": "The Introduction explains finite-rank approximation. Compactness, additivity of shared compression and the singular-value bounds justify the frozen formulation.",
+      "hypotheses": "All seven Schatten operator arguments are compact with summable singular-value powers. Membership is preserved by the finite sums in the comparison.",
+      "nonvacuity": "All finite dimensions are allowed. Every finite triple gives a triple of finite-rank Schatten operators and in particular includes the two-dimensional witness class.",
+      "quantifiers": "Lean quantifies every natural size and every triple of complex square matrices of that size. The source quantifies triples of operators on the complex sequence Hilbert space.",
+      "scope_and_credit": "The matrix formulation accounts for every operator in the scope of the result. Teng Zhang is credited for the original operator conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf769b4f09faa6bc9278c6b98e0839e16e022990a3f4f307e76e278e82ddc8dc",
+  "repository": "lean4human/L4H-20261212-015824-69E2-ReverseThreeOperatorClarksonMcCarthyInequalityUpToTwo",
+  "reviewer_operation": "site-review-PvW9c-p9nKfvBggpkPPWaK0hTP6RbDjMVAxQQ6PrN9I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the entire lower-bound assertion immediately following the Conjecture Two dot Three display. Both use the original positive exponent range, all triples, the same coefficient and all seven terms. The unrestricted finite matrix formulation is equivalent by zero extension and simultaneous compression for all positive exponents. The equal-input calculation in the source establishes the attained ratio and hence conditional sharpness. The separately quantified upper-bound assertion has its own problem record.",
+  "source_digest": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794",
+  "target_id": "proposition"
+}
