@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $p$ with $0<p\\le 2$ and every $A,B,C\\in S_p$ acting on the complex Hilbert space $\\ell^2$, does the following inequality hold?",
+      "id": "exponent-domain",
+      "lean_fragment": "  ∀ (p : ℝ), 0 < p → p ≤ 2 →\n    ∀ (n : ℕ) (a b c : Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $p>0$, the Schatten class $S_p$ consists of compact operators $X$ on complex $\\ell^2$ with $\\sum_{j\\ge 1}s_j(X)^p<\\infty$. The singular values $s_j(X)$ are the eigenvalues of $(X^*X)^{1/2}$ in nonincreasing order, counted with multiplicity and padded with zeros for finite rank. Write $\\lVert X\\rVert_p=\\bigl(\\sum_{j\\ge 1}s_j(X)^p\\bigr)^{1/p}$. This is a norm for $p\\ge 1$ and a quasi-norm for $0<p<1$.",
+      "id": "schatten-power",
+      "lean_fragment": "      let schattenPower (x : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n        Finset.univ.sum fun i : Fin n =>\n          Real.rpow\n            (Real.sqrt\n              ((Matrix.isHermitian_mul_conjTranspose_self (Matrix.conjTranspose x)).eigenvalues i))\n            p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n &\\lVert A+B+C\\rVert_p^p+\\lVert A\\rVert_p^p+\\lVert B\\rVert_p^p+\\lVert C\\rVert_p^p \\\\\n &\\qquad\\ge \\frac{3^{p-1}+1}{2^p}\n \\bigl(\\lVert A+B\\rVert_p^p+\\lVert B+C\\rVert_p^p+\\lVert C+A\\rVert_p^p\\bigr).\n\\end{aligned}\n$$",
+      "id": "reverse-inequality",
+      "lean_fragment": "      (Real.rpow 3 (p - 1) + 1) / Real.rpow 2 p *\n          (schattenPower (a + b) + schattenPower (b + c) + schattenPower (c + a)) ≤\n        schattenPower (a + b + c) + schattenPower a + schattenPower b + schattenPower c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the equivalent formulation for complex square matrices of every finite size. A matrix acts on the first coordinates by extension by zero. Conversely, simultaneous compression to the first coordinates preserves addition, and the singular-value power sums converge to those of the original operators.",
+      "id": "finite-matrix-correspondence",
+      "lean_fragment": "  ∀ (p : ℝ), 0 < p → p ≤ 2 →\n    ∀ (n : ℕ) (a b c : Matrix (Fin n) (Fin n) ℂ),\n      let schattenPower (x : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n        Finset.univ.sum fun i : Fin n =>\n          Real.rpow\n            (Real.sqrt\n              ((Matrix.isHermitian_mul_conjTranspose_self (Matrix.conjTranspose x)).eigenvalues i))\n            p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
+  "reading": {
+    "en": {
+      "contribution": "The registration records the reverse comparison from Zhang’s conjecture. Extension by zero and simultaneous compression identify it with the finite square matrix target.",
+      "credit": "Teng Zhang posed the conjecture and identified the equal operator case. The fixed Trureturing dossier gives a written counterexample for exponents just below two.",
+      "motivation": "Euler’s quadrilateral identity gives equality at exponent two. Zhang asks whether the coefficient attained by three equal nonzero operators gives a universal lower bound for the corresponding Schatten power sums at positive exponents up to two.",
+      "statement": "For every real $p$ with $0<p\\le 2$ and every $A,B,C\\in S_p$ acting on the complex Hilbert space $\\ell^2$, does the following inequality hold?\n\n$$\n\\begin{aligned}\n &\\lVert A+B+C\\rVert_p^p+\\lVert A\\rVert_p^p+\\lVert B\\rVert_p^p+\\lVert C\\rVert_p^p \\\\\n &\\qquad\\ge \\frac{3^{p-1}+1}{2^p}\n \\bigl(\\lVert A+B\\rVert_p^p+\\lVert B+C\\rVert_p^p+\\lVert C+A\\rVert_p^p\\bigr).\n\\end{aligned}\n$$",
+      "title": "Zhang’s reverse three-operator Clarkson–McCarthy conjecture for positive exponents up to two"
+    },
+    "zh": {
+      "contribution": "本题登记原猜想的反向比较。通过零延拓和同时压缩，将算子问题等价地表述为任意阶复方阵的命题。",
+      "credit": "Teng Zhang 提出该猜想，并指出三个非零算子相等时取等。固定版本的 Trureturing 研究档案给出了指数略低于二时的书面反例。",
+      "motivation": "欧拉四边形恒等式在指数为二时给出等号。Teng Zhang 考察三个非零算子相等时达到的系数，能否对正指数不超过二时的 Schatten 幂和给出统一下界。",
+      "statement": "对任意满足 $0<p\\le 2$ 的实数 $p$，以及复希尔伯特空间 $\\ell^2$ 上任意三个属于 $S_p$ 的算子 $A,B,C$，下列不等式是否总成立？\n\n$$\n\\begin{aligned}\n &\\lVert A+B+C\\rVert_p^p+\\lVert A\\rVert_p^p+\\lVert B\\rVert_p^p+\\lVert C\\rVert_p^p \\\\\n &\\qquad\\ge \\frac{3^{p-1}+1}{2^p}\n \\bigl(\\lVert A+B\\rVert_p^p+\\lVert B+C\\rVert_p^p+\\lVert C+A\\rVert_p^p\\bigr).\n\\end{aligned}\n$$",
+      "title": "正指数不超过二时三个算子的反向克拉克森–麦卡锡猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015824-69E2-ReverseThreeOperatorClarksonMcCarthyInequalityUpToTwo",
+  "review_scope": {
+    "boundary_cases": "The exponent two is included and gives equality by the Euler operator identity. The exponent zero is excluded. The zero-dimensional matrix case gives zero sums.",
+    "correspondence": {
+      "conclusion": "The sum of powers for the total and individual inputs is at least the specified coefficient times the sum for the pairwise inputs.",
+      "correspondence": "The frozen display and Lean use the same seven terms and coefficient. Lean writes the scaled pairwise sum first and uses less-than-or-equal.",
+      "definitions": "The Introduction defines Schatten classes through singular values of compact operators and supplies the quasi-norm below exponent one. Lean forms the finite singular-value power sum from the Gram spectrum.",
+      "hypotheses": "The exponent is real, strictly positive and at most two. The universally quantified matrices are complex and have a common, arbitrary finite dimension.",
+      "reviewer": "site-review-PvW9c-p9nKfvBggpkPPWaK0hTP6RbDjMVAxQQ6PrN9I",
+      "scope": "The lower-bound branch is expressly posed in the source. The equal-input example attains the proposed ratio, making the bound sharp if it holds.",
+      "source_statement": "Teng Zhang’s Conjecture Two dot Three on page nine states the reverse comparison immediately after the displayed inequality for the upper branch."
+    },
+    "dependencies": "The target imports Mathlib for Hermitian eigenvalues, real powers and finite sums. The source definitions and the operator square-sum identity are in Zhang’s Introduction and Euler identity subsection.",
+    "domains": "Zero extension and simultaneous coordinate compression identify the complex matrix statement with the Schatten operator statement. Compactness and domination of singular-value powers justify the limit.",
+    "nonvacuity": "Exponent one and dimension two are included. The three matrices are arbitrary, allowing total and pairwise sums with different singular-value spectra.",
+    "preparer": "site-publication-8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
+    "reviewer": "site-review-PvW9c-p9nKfvBggpkPPWaK0hTP6RbDjMVAxQQ6PrN9I",
+    "source_sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794",
+    "target_digest": "5a5e049202b9ca2bf72a6adf174475bc6265ba67693161397ba6ad68a09b2a03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Zhang"
+    ],
+    "locator": "Section Two, subsection One, Euler’s identity, page nine, the sentence immediately after the displayed inequality in Conjecture Two dot Three.",
+    "path": "README.md",
+    "prior_credit": "Teng Zhang posed the reverse inequality and identified the equality case of three equal operators. Trureturing’s dossier gives a written counterexample to the reverse inequality by analysing a fixed triple near exponent two.",
+    "revision": "8fc17448399a63b6c940ffe4e4e6bbeb98f2d6ba",
+    "sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794"
+  },
+  "source_digest": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794",
+  "sources": {
+    "README.md": {
+      "sha256": "367165a2a3c45d62d3f195bcee0c2b1e1a7b93c2ae8783327e0de6507cec5794"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℝ), 0 < p → p ≤ 2 →\n    ∀ (n : ℕ) (a b c : Matrix (Fin n) (Fin n) ℂ),\n      let schattenPower (x : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n        Finset.univ.sum fun i : Fin n =>\n          Real.rpow\n            (Real.sqrt\n              ((Matrix.isHermitian_mul_conjTranspose_self (Matrix.conjTranspose x)).eigenvalues i))\n            p\n      (Real.rpow 3 (p - 1) + 1) / Real.rpow 2 p *\n          (schattenPower (a + b) + schattenPower (b + c) + schattenPower (c + a)) ≤\n        schattenPower (a + b + c) + schattenPower a + schattenPower b + schattenPower c\n",
+    "state": "preparing",
+    "target_digest": "5a5e049202b9ca2bf72a6adf174475bc6265ba67693161397ba6ad68a09b2a03"
+  },
+  "target_id": "proposition"
+}
